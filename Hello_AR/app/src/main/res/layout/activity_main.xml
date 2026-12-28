@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
    Copyright 2021 Google LLC
 
@@ -12,27 +13,248 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+   Interfaz personalizada por Ariana Elizabeth Villota Jácome.
+   Escuela Politécnica Nacional - 2026.
 -->
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.google.ar.core.examples.java.helloar.HelloArActivity">
+    android:background="#202820"
+    tools:context="com.google.ar.core.examples.kotlin.helloar.HelloArActivity">
+
+  <!-- Motor original de realidad aumentada -->
 
   <android.opengl.GLSurfaceView
       android:id="@+id/surfaceview"
-      android:layout_width="fill_parent"
-      android:layout_height="fill_parent"
-      android:layout_gravity="top"/>
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"/>
 
-  <ImageButton
-      android:id="@+id/settings_button"
+  <!-- Encabezado principal -->
+
+  <LinearLayout
+      android:id="@+id/header_ar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentTop="true"
+      android:layout_marginStart="16dp"
+      android:layout_marginEnd="16dp"
+      android:layout_marginTop="40dp"
+      android:background="@drawable/bg_ar_header"
+      android:orientation="horizontal"
+      android:gravity="center_vertical"
+      android:padding="14dp"
+      android:elevation="8dp">
+
+    <ImageView
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:background="@drawable/bg_ar_icon"
+        android:src="@drawable/ic_ar_cube"
+        android:padding="10dp"
+        android:contentDescription="Icono de realidad aumentada"/>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+      <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="@string/app_name"
+          android:textColor="#34452D"
+          android:textSize="24sp"
+          android:fontFamily="sans-serif-medium"
+          android:textStyle="bold"/>
+
+      <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="3dp"
+          android:text="Una nueva perspectiva"
+          android:textColor="#728065"
+          android:textSize="12sp"/>
+
+    </LinearLayout>
+
+    <!-- Botón original de configuración ARCore -->
+
+    <ImageButton
+        android:id="@+id/settings_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_ar_instruction"
+        android:src="@drawable/ic_settings"
+        android:tint="#34452D"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Configuración de realidad aumentada"/>
+
+  </LinearLayout>
+
+  <!-- Etiqueta de la experiencia -->
+
+  <TextView
+      android:id="@+id/ar_mode_label"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_alignParentEnd="true"
-      android:layout_alignParentTop="true"
-      android:layout_margin="25dp"
-      android:src="@drawable/ic_settings"
-      android:background="@android:color/transparent"/>
+      android:layout_below="@id/header_ar"
+      android:layout_centerHorizontal="true"
+      android:layout_marginTop="14dp"
+      android:background="@drawable/bg_ar_icon"
+      android:paddingStart="18dp"
+      android:paddingEnd="18dp"
+      android:paddingTop="9dp"
+      android:paddingBottom="9dp"
+      android:text="MODO REALIDAD AUMENTADA"
+      android:textColor="#FFFFFF"
+      android:textSize="10sp"
+      android:letterSpacing="0.08"
+      android:fontFamily="sans-serif-medium"
+      android:elevation="3dp"/>
+
+  <!-- Panel inferior -->
+
+  <LinearLayout
+      android:id="@+id/footer_ar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentBottom="true"
+      android:layout_marginStart="16dp"
+      android:layout_marginEnd="16dp"
+      android:layout_marginBottom="64dp"
+      android:orientation="vertical"
+      android:background="@drawable/bg_ar_footer"
+      android:padding="20dp"
+      android:elevation="8dp">
+
+    <!-- Detalle decorativo -->
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_ar_icon"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="EXPERIENCIA INMERSIVA"
+        android:textColor="#81976A"
+        android:textSize="10sp"
+        android:letterSpacing="0.14"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="El mundo es tu lienzo."
+        android:textColor="#34452D"
+        android:textSize="25sp"
+        android:fontFamily="sans-serif-medium"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Descubre una forma diferente de interactuar con tu entorno mediante objetos virtuales."
+        android:textColor="#6D7666"
+        android:textSize="13sp"
+        android:lineSpacingExtra="3dp"/>
+
+    <!-- Tarjeta de instrucciones -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_ar_instruction"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="14dp">
+
+      <ImageView
+          android:layout_width="42dp"
+          android:layout_height="42dp"
+          android:background="@drawable/bg_ar_icon"
+          android:src="@drawable/ic_ar_cube"
+          android:padding="9dp"
+          android:contentDescription="Objeto virtual"/>
+
+      <LinearLayout
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:layout_marginStart="12dp"
+          android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Coloca un objeto"
+            android:textColor="#34452D"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Mueve el dispositivo y toca una superficie detectada."
+            android:textColor="#728065"
+            android:textSize="12sp"/>
+
+      </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Separador -->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="14dp"
+        android:background="#D6DBCF"/>
+
+    <!-- Información académica -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/student_name"
+        android:textColor="#34452D"
+        android:textSize="12sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        android:text="@string/institution"
+        android:textColor="#78816D"
+        android:textSize="11sp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="Desarrollo de Aplicaciones Móviles · 2026"
+        android:textColor="#78816D"
+        android:textSize="10sp"/>
+
+  </LinearLayout>
 
 </RelativeLayout>

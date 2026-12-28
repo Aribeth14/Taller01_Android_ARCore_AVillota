@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Personalización de Explora AR: Ariana Elizabeth Villota Jácome.
 package com.google.ar.core.examples.kotlin.helloar
 
 import android.opengl.GLES30
@@ -189,13 +190,13 @@ class HelloArRenderer(val activity: HelloArActivity) :
       // Point cloud
       pointCloudShader =
         Shader.createFromAssets(
-            render,
-            "shaders/point_cloud.vert",
-            "shaders/point_cloud.frag",
-            /*defines=*/ null
-          )
-          .setVec4("u_Color", floatArrayOf(31.0f / 255.0f, 188.0f / 255.0f, 210.0f / 255.0f, 1.0f))
-          .setFloat("u_PointSize", 5.0f)
+          render,
+          "shaders/point_cloud.vert",
+          "shaders/point_cloud.frag",
+          /*defines=*/ null
+        )
+          .setVec4("u_Color", floatArrayOf(169.0f / 255.0f, 189.0f / 255.0f, 145.0f / 255.0f, 1.0f))
+          .setFloat("u_PointSize", 7.0f)
 
       // four entries per vertex: X, Y, Z, confidence
       pointCloudVertexBuffer =
@@ -231,18 +232,18 @@ class HelloArRenderer(val activity: HelloArActivity) :
       virtualObjectMesh = Mesh.createFromAsset(render, "models/pawn.obj")
       virtualObjectShader =
         Shader.createFromAssets(
-            render,
-            "shaders/environmental_hdr.vert",
-            "shaders/environmental_hdr.frag",
-            mapOf("NUMBER_OF_MIPMAP_LEVELS" to cubemapFilter.numberOfMipmapLevels.toString())
-          )
+          render,
+          "shaders/environmental_hdr.vert",
+          "shaders/environmental_hdr.frag",
+          mapOf("NUMBER_OF_MIPMAP_LEVELS" to cubemapFilter.numberOfMipmapLevels.toString())
+        )
           .setTexture("u_AlbedoTexture", virtualObjectAlbedoTexture)
           .setTexture("u_RoughnessMetallicAmbientOcclusionTexture", virtualObjectPbrTexture)
           .setTexture("u_Cubemap", cubemapFilter.filteredCubemapTexture)
           .setTexture("u_DfgTexture", dfgTexture)
     } catch (e: IOException) {
       Log.e(TAG, "Failed to read a required asset file", e)
-      showError("Failed to read a required asset file: $e")
+      showError("No se pudo cargar un recurso necesario: $e")
     }
   }
 
@@ -276,7 +277,7 @@ class HelloArRenderer(val activity: HelloArActivity) :
         session.update()
       } catch (e: CameraNotAvailableException) {
         Log.e(TAG, "Camera not available during onDrawFrame", e)
-        showError("Camera not available. Try restarting the app.")
+        showError("Cámara no disponible. Intenta reiniciar la aplicación.")
         return
       }
 
@@ -291,7 +292,7 @@ class HelloArRenderer(val activity: HelloArActivity) :
       backgroundRenderer.setUseOcclusion(render, activity.depthSettings.useDepthForOcclusion())
     } catch (e: IOException) {
       Log.e(TAG, "Failed to read a required asset file", e)
-      showError("Failed to read a required asset file: $e")
+      showError("No se pudo cargar un recurso necesario: $e")
       return
     }
 
@@ -300,7 +301,7 @@ class HelloArRenderer(val activity: HelloArActivity) :
     backgroundRenderer.updateDisplayGeometry(frame)
     val shouldGetDepthImage =
       activity.depthSettings.useDepthForOcclusion() ||
-        activity.depthSettings.depthColorVisualizationEnabled()
+              activity.depthSettings.depthColorVisualizationEnabled()
     if (camera.trackingState == TrackingState.TRACKING && shouldGetDepthImage) {
       try {
         val depthImage = frame.acquireDepthImage16Bits()
@@ -323,10 +324,17 @@ class HelloArRenderer(val activity: HelloArActivity) :
     val message: String? =
       when {
         camera.trackingState == TrackingState.PAUSED &&
-          camera.trackingFailureReason == TrackingFailureReason.NONE ->
+                camera.trackingFailureReason == TrackingFailureReason.NONE ->
           activity.getString(R.string.searching_planes)
         camera.trackingState == TrackingState.PAUSED ->
-          TrackingStateHelper.getTrackingFailureReasonString(camera)
+          when (camera.trackingFailureReason) {
+            TrackingFailureReason.BAD_STATE -> "El seguimiento no está disponible temporalmente."
+            TrackingFailureReason.INSUFFICIENT_LIGHT -> "Necesitas más iluminación."
+            TrackingFailureReason.EXCESSIVE_MOTION -> "Mueve el dispositivo más lentamente."
+            TrackingFailureReason.INSUFFICIENT_FEATURES -> "Apunta hacia una superficie con más detalles."
+            TrackingFailureReason.CAMERA_UNAVAILABLE -> "La cámara no está disponible."
+            else -> "Recuperando el seguimiento de realidad aumentada..."
+          }
         session.hasTrackingPlane() && wrappedAnchors.isEmpty() ->
           activity.getString(R.string.waiting_taps)
         session.hasTrackingPlane() && wrappedAnchors.isNotEmpty() -> null
@@ -383,10 +391,12 @@ class HelloArRenderer(val activity: HelloArActivity) :
     // Visualize anchors created by touch.
     render.clear(virtualSceneFramebuffer, 0f, 0f, 0f, 0f)
     for ((anchor, trackable) in
-      wrappedAnchors.filter { it.anchor.trackingState == TrackingState.TRACKING }) {
+    wrappedAnchors.filter { it.anchor.trackingState == TrackingState.TRACKING }) {
       // Get the current pose of an Anchor in world space. The Anchor pose is updated
       // during calls to session.update() as ARCore refines its estimate of the world.
       anchor.pose.toMatrix(modelMatrix, 0)
+      // Aumentar el tamaño del modelo sin modificar su anclaje.
+      Matrix.scaleM(modelMatrix, 0, 1.3f, 1.3f, 1.3f)
 
       // Calculate model/view/projection matrices
       Matrix.multiplyMM(modelViewMatrix, 0, viewMatrix, 0, modelMatrix, 0)
@@ -397,7 +407,7 @@ class HelloArRenderer(val activity: HelloArActivity) :
       virtualObjectShader.setMat4("u_ModelViewProjection", modelViewProjectionMatrix)
       val texture =
         if ((trackable as? InstantPlacementPoint)?.trackingMethod ==
-            InstantPlacementPoint.TrackingMethod.SCREENSPACE_WITH_APPROXIMATE_DISTANCE
+          InstantPlacementPoint.TrackingMethod.SCREENSPACE_WITH_APPROXIMATE_DISTANCE
         ) {
           virtualObjectAlbedoInstantPlacementTexture
         } else {
@@ -494,7 +504,7 @@ class HelloArRenderer(val activity: HelloArActivity) :
         when (val trackable = hit.trackable!!) {
           is Plane ->
             trackable.isPoseInPolygon(hit.hitPose) &&
-              PlaneRenderer.calculateDistanceToPlane(hit.hitPose, camera.pose) > 0
+                    PlaneRenderer.calculateDistanceToPlane(hit.hitPose, camera.pose) > 0
           is Point -> trackable.orientationMode == Point.OrientationMode.ESTIMATED_SURFACE_NORMAL
           is InstantPlacementPoint -> true
           // DepthPoints are only returned if Config.DepthMode is set to AUTOMATIC.
@@ -506,7 +516,7 @@ class HelloArRenderer(val activity: HelloArActivity) :
     if (firstHitResult != null) {
       // Cap the number of objects created. This avoids overloading both the
       // rendering system and ARCore.
-      if (wrappedAnchors.size >= 20) {
+      if (wrappedAnchors.size >= 10) {
         wrappedAnchors[0].anchor.detach()
         wrappedAnchors.removeAt(0)
       }

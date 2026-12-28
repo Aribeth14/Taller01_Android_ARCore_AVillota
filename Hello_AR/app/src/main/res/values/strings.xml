@@ -13,25 +13,47 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+   Personalizado por Ariana Elizabeth Villota Jácome.
+   Taller 01 - Desarrollo de Aplicaciones Móviles.
+   Escuela Politécnica Nacional - 2026.
 -->
+
 <resources>
-  <string translatable="false" name="app_name">HelloAR Kotlin</string>
-  <string translatable="false" name="depth_use_explanation">When Depth is enabled on supported devices, virtual objects adapt to the environment by blending in with the real world.</string>
-  <string translatable="false" name="button_text_enable_depth">Enable</string>
-  <string translatable="false" name="button_text_disable_depth">Disable</string>
-  <string translatable="false" name="options_title_with_depth">Your device supports depth</string>
-  <string translatable="false" name="options_title_without_depth">Your device does not support depth</string>
-  <string translatable="false" name="done">Done</string>
+
+  <string translatable="false" name="app_name">Explora AR</string>
+
+  <string translatable="false" name="student_name">Ariana Elizabeth Villota Jácome</string>
+
+  <string translatable="false" name="app_subtitle">Explora una nueva realidad</string>
+
+  <string translatable="false" name="institution">Escuela Politécnica Nacional</string>
+
+  <string translatable="false" name="depth_use_explanation">Al activar la profundidad en dispositivos compatibles, los objetos virtuales se integran de forma más natural con el entorno real.</string>
+
+  <string translatable="false" name="button_text_enable_depth">Activar</string>
+
+  <string translatable="false" name="button_text_disable_depth">Desactivar</string>
+
+  <string translatable="false" name="options_title_with_depth">Tu dispositivo admite profundidad</string>
+
+  <string translatable="false" name="options_title_without_depth">Tu dispositivo no admite profundidad</string>
+
+  <string translatable="false" name="done">Aceptar</string>
+
   <string-array translatable="false" name="depth_options_array">
-    <item>Enable depth</item>
-    <item>Show depth map</item>
-  </string-array>
-  <string translatable="false" name="options_title_instant_placement">Instant Placement options</string>
-  <string-array translatable="false" name="instant_placement_options_array">
-    <item>Enable Instant Placement</item>
+    <item>Activar profundidad</item>
+    <item>Mostrar mapa de profundidad</item>
   </string-array>
 
-  <string translatable="false" name="searching_planes">Searching for surfaces...</string>
-  <string translatable="false" name="waiting_taps">Tap on a surface to place an object.</string>
+  <string translatable="false" name="options_title_instant_placement">Opciones de colocación instantánea</string>
+
+  <string-array translatable="false" name="instant_placement_options_array">
+    <item>Activar colocación instantánea</item>
+  </string-array>
+
+  <string translatable="false" name="searching_planes">Buscando superficies... Mueve lentamente tu dispositivo.</string>
+
+  <string translatable="false" name="waiting_taps">¡Superficie detectada! Toca la pantalla para colocar un objeto 3D.</string>
 
 </resources>
