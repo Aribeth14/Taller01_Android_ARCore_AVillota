@@ -1,0 +1,8 @@
+﻿12-29 00:23:39.929  4444  4518 W native  : W0000 00:00:1798503819.929763    4518 vio_initializer.cc:645] [VioInitializer] Dropped initialization window due to skip in data. Frame gap:1270ms > 400ms
+12-29 00:19:14.298  4444  4525 I native  : I0000 00:00:1798503554.298639    4525 data_manager.cc:1319] [M] VisualInertialState is kNotTracking. Wait.
+12-29 00:19:06.695  4444  4548 E native  : E0000 00:00:1798503546.695736    4548 android_data_source.cc:734] [Live DS] Callback list for SENSOR_TYPE_ACCELEROMETER at ordinal 0 not found.
+12-29 00:28:31.736  4444  4548 E native  : E0000 00:00:1798504111.736582    4548 input_synchronizer.cc:110] IMU buffer overflow size: 2000. Last visual features at: 0 ns. Last imu at: 734742306182 ns.
+12-29 00:28:13.888  4444  4564 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4564 (pool-6-thread-1), pid 4444 (.kotlin.helloar)
+12-29 00:28:24.344  4842  4842 F DEBUG   : pid: 4444, tid: 4564, name: pool-6-thread-1  >>> com.google.ar.core.examples.kotlin.helloar <<<
+12-29 00:28:24.344  4842  4842 F DEBUG   : Abort message: 'bad_function_call was thrown in -fno-exceptions mode'
+12-29 00:28:26.146  4842  4842 F DEBUG   :       #02 pc 0000000002fcf82a  .../lib/x86_64/libarcore_c.so (BuildId: 935033ceaee3df02d2b8126e29b8e452)
